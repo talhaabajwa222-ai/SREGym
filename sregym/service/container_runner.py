@@ -133,6 +133,9 @@ class ContainerRunner:
         "VERTEX_LOCATION",
         "VERTEXAI_CREDENTIALS",
         "GOOGLE_APPLICATION_CREDENTIALS",
+        # Groq
+        "GROQ_API_KEY",
+        "GROQ_API_BASE",
         # Moonshot
         "MOONSHOT_API_KEY",
         "MOONSHOT_API_BASE",

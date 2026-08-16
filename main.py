@@ -602,7 +602,12 @@ def main(args):
         install_script=agent_reg.install_script if agent_reg else None,
     )
 
-    conductor_config = ConductorConfig(deploy_loki=not args.use_external_harness, enable_noise=args.noise)
+    # Loki disabled locally: on a 16 GB WSL2 host its Promtail DaemonSet /
+    # chunks-cache repeatedly fail to become Ready and time out the observe
+    # readiness gate. Loki only stores logs and is not needed for this
+    # problem's alert-based mitigation oracle. Restore `not args.use_external_harness`
+    # to re-enable. (Local test tweak — do NOT include in the PR.)
+    conductor_config = ConductorConfig(deploy_loki=False, enable_noise=args.noise)
     conductor = Conductor(config=conductor_config)
 
     suite = getattr(args, "suite", None)

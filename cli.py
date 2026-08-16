@@ -20,7 +20,7 @@ from rich.markdown import Markdown
 from rich.panel import Panel
 
 from logger import init_logger
-from sregym.conductor.conductor import Conductor
+from sregym.conductor.conductor import Conductor, ConductorConfig
 from sregym.conductor.constants import StartProblemResult
 from sregym.service.shell import Shell
 
@@ -144,7 +144,10 @@ class HumanAgent:
 async def main():
     init_logger()
 
-    conductor = Conductor()
+    # Loki is disabled locally to save memory on a 16 GB WSL2 host; it stores
+    # logs and is not needed for this problem's alert-based mitigation oracle.
+    # Drop the ConductorConfig arg to restore the default (Loki on).
+    conductor = Conductor(ConductorConfig(deploy_loki=False))
     agent = HumanAgent(conductor)
     conductor.register_agent()  # no-op but for symmetry
 

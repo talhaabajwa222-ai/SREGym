@@ -7,18 +7,13 @@ networking:
 #  - |
 #    [plugins."io.containerd.grpc.v1.cri".registry.mirrors."docker.io"]
 #      endpoint = ["http://128.105.144.30:5000"]
+# NOTE: trimmed from 4 nodes (1 control-plane + 3 workers) to 2 nodes
+# (1 control-plane + 1 worker) to fit a 16 GB host running under WSL2.
+# Fewer node containers => less kubelet/calico/kube-proxy overhead. Total pod
+# capacity is unchanged (same host RAM), so the app + Prometheus + otel stack
+# still schedule. Restore the extra workers if you move to a larger host.
 nodes:
   - role: control-plane
-    image: jacksonarthurclark/aiopslab-kind-x86:latest
-    extraMounts:
-      - hostPath: /run/udev
-        containerPath: /run/udev
-  - role: worker
-    image: jacksonarthurclark/aiopslab-kind-x86:latest
-    extraMounts:
-      - hostPath: /run/udev
-        containerPath: /run/udev
-  - role: worker
     image: jacksonarthurclark/aiopslab-kind-x86:latest
     extraMounts:
       - hostPath: /run/udev
